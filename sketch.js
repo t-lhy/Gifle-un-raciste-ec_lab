@@ -37,13 +37,14 @@ function draw() {
     img = images[1 + index];
   }
 
-  let s = min(width / img.width, height / img.height) * 0.5;
+  let echelle = height > width ? 0.9 : 0.5;
+  let s = min(width / img.width, height / img.height) * echelle;
   let w = img.width * s;
   let h = img.height * s;
 
   let taille = w / 9;
   let ecart = taille * 0.6;
-  let tailleLegende = w / 40;
+  let tailleLegende = max(w / 40, 11);
   let ecartLegende = tailleLegende * 0.8;
   let haut = (height - (taille + ecart + h + ecartLegende + tailleLegende)) / 2;
 
@@ -51,7 +52,7 @@ function draw() {
   noStroke();
   textAlign(CENTER, TOP);
   textFont('DM Sans');
-  textWeight(900); // Black
+  textWeight(900);
   textSize(taille);
   text('GIFLE UN RACISTE', width / 2, haut);
 
