@@ -15,7 +15,7 @@ async function setup() {
   await document.fonts.load('300 40px "DM Sans"'); 
 
   for (let i = 1; i <= 4; i++) {
-    images.push(await loadImage(`assets/${i}.png`));
+    images.push(await loadImage(`${i}.png`));
   }
 
   musique = new Audio('assets/Gesaffelstein%20-%20HATE%20OR%20GLORY%20(Official%20Video).mp3');
